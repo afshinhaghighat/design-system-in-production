@@ -1,6 +1,6 @@
 {
   "name": "@afshinhaghighat/kiln-tokens",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "description": "Design tokens for the Kiln design system: validated JSON sources compiled to CSS variables, JSON and typed JS.",
   "keywords": [
     "design-tokens",

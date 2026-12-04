@@ -1,5 +1,11 @@
 # @afshinhaghighat/kiln-tokens
 
+## 2.0.0
+
+### Major Changes
+
+- 33453d3: Remove the deprecated `color-brand-*` aliases. Use `color-accent-*`.
+
 ## 1.1.1
 
 ### Patch Changes

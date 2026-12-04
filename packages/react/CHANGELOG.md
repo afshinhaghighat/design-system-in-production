@@ -1,5 +1,20 @@
 # @afshinhaghighat/kiln-react
 
+## 2.0.0
+
+### Major Changes
+
+- ea6a153: Remove the deprecated `variant` prop from `Button`. Use `tone` and `emphasis`, or run `npx kiln-upgrade-v2 src`.
+
+### Minor Changes
+
+- 433224c: A nested `Theme` without `mode` now inherits its ancestor's mode, so `darkOverrides` apply inside dark pages. Adds `useThemeMode()`.
+
+### Patch Changes
+
+- Updated dependencies [33453d3]
+  - @afshinhaghighat/kiln-tokens@2.0.0
+
 ## 1.1.1
 
 ### Patch Changes
