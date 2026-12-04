@@ -20,6 +20,8 @@
     "typecheck": "pnpm -r typecheck",
     "storybook": "pnpm --filter @afshinhaghighat/kiln-react storybook",
     "e2e": "playwright test",
+    "consumer:check": "node scripts/consumer-check.mjs",
+    "upgrade:exercise": "node scripts/upgrade-exercise.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"
