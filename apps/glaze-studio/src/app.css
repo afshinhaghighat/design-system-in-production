@@ -1,0 +1,176 @@
+/* Glaze & Co product styles. Unlayered, so they sit above Kiln's `kiln.components` layer.
+   Product CSS handles page layout and product-only pieces; it reads Kiln tokens, never hex values,
+   except for the glaze swatches whose colours are data. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--kiln-color-bg-canvas); }
+
+.glaze-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kiln-color-bg-canvas);
+  transition: background-color var(--kiln-motion-duration-base) var(--kiln-motion-easing-standard);
+}
+
+.glaze-skip {
+  position: absolute;
+  left: var(--kiln-space-4);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--kiln-space-2) var(--kiln-space-4);
+  border-radius: var(--kiln-radius-control);
+  background: var(--kiln-color-bg-inverse);
+  color: var(--kiln-color-text-inverse);
+}
+.glaze-skip:focus { top: var(--kiln-space-3); }
+
+.glaze-app .kiln-navbar { position: sticky; top: 0; z-index: 5; }
+.glaze-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiln-space-2);
+  font-family: var(--kiln-font-heading);
+  font-size: var(--kiln-font-size-xl);
+  color: var(--kiln-color-text-default);
+  text-decoration: none;
+}
+.glaze-brand__mark {
+  width: 1.6rem;
+  height: 1.1rem;
+  border-radius: 0 0 1rem 1rem;
+  background: var(--kiln-color-accent-default);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--kiln-color-accent-on) 35%, transparent);
+}
+
+.glaze-main {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--kiln-space-10) var(--kiln-space-6) var(--kiln-space-16);
+}
+
+.glaze-hero {
+  position: relative;
+  padding: var(--kiln-space-10);
+  border-radius: var(--kiln-radius-xl);
+  background: var(--kiln-color-bg-surface);
+  border: 1px solid var(--kiln-color-border-default);
+  overflow: hidden;
+}
+.glaze-hero > :first-child { max-width: 36rem; position: relative; }
+.glaze-hero__art {
+  position: absolute;
+  right: var(--kiln-space-8);
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: none;
+}
+.glaze-hero__art::before {
+  content: '';
+  position: absolute;
+  inset: auto -3rem -6rem -3rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: var(--kiln-color-accent-subtle);
+}
+.glaze-hero__art .glaze-art { position: relative; width: 9rem; }
+.glaze-hero__art .glaze-art:nth-child(1) { width: 7rem; margin-right: -1.5rem; }
+.glaze-hero__art .glaze-art:nth-child(2) { width: 11rem; }
+.glaze-hero__art .glaze-art:nth-child(3) { width: 6.5rem; margin-left: -1.5rem; }
+.glaze-hero__art .glaze-art:nth-child(1) .glaze-art__body { fill: var(--kiln-color-warning-default); }
+.glaze-hero__art .glaze-art:nth-child(3) .glaze-art__body { fill: var(--kiln-color-info-default); }
+@media (max-width: 900px) { .glaze-hero__art { display: none; } }
+
+.glaze-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--kiln-space-5);
+}
+.glaze-class { overflow: hidden; display: flex; flex-direction: column; }
+.glaze-class__art {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  background: var(--kiln-color-accent-subtle);
+}
+.glaze-class__art[data-discipline='handbuilding'] { background: var(--kiln-color-warning-subtle); }
+.glaze-class__art[data-discipline='glazing'] { background: var(--kiln-color-info-subtle); }
+.glaze-class__body { padding: var(--kiln-space-5); flex: 1; }
+.glaze-class__footer { margin-top: auto; padding-top: var(--kiln-space-2); }
+
+.glaze-art { width: 7rem; height: auto; }
+.glaze-art__body { fill: var(--kiln-color-accent-default); }
+.glaze-art__shadow { fill: color-mix(in srgb, var(--kiln-color-text-default) 12%, transparent); }
+.glaze-art__detail { fill: none; stroke: var(--kiln-color-accent-on); stroke-width: 2; stroke-linecap: round; opacity: 0.6; }
+.glaze-class__art[data-discipline='handbuilding'] .glaze-art__body { fill: var(--kiln-color-warning-default); }
+.glaze-class__art[data-discipline='glazing'] .glaze-art__body { fill: var(--kiln-color-info-default); }
+
+.glaze-flow { max-width: 46rem; margin: 0 auto; }
+.glaze-flow h2:focus { outline: none; }
+.glaze-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--kiln-space-5);
+}
+.glaze-form__summary:focus { outline: none; }
+.glaze-form__summary ul { margin: var(--kiln-space-2) 0 0; padding-inline-start: var(--kiln-space-5); }
+.glaze-form__summary a { color: inherit; font-weight: var(--kiln-font-weight-semibold); }
+
+/* Product-specific override: glaze swatches (ADR 0004). Scoped, reads Kiln tokens for
+   everything except the swatch colour, which is data. */
+.glaze-swatches[data-orientation='horizontal'] { gap: var(--kiln-space-3); }
+.glaze-swatch .kiln-radio {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kiln-space-2);
+  width: 5.5rem;
+  padding: var(--kiln-space-3) var(--kiln-space-2);
+  border-radius: var(--kiln-radius-control);
+  border: var(--kiln-control-border-width) solid transparent;
+  text-align: center;
+  font-size: var(--kiln-font-size-sm);
+}
+.glaze-swatch .kiln-radio:has(:checked) {
+  border-color: var(--kiln-color-accent-default);
+  background: var(--kiln-color-accent-subtle);
+}
+.glaze-swatch .kiln-radio__dot {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  background: var(--swatch);
+  border: 3px solid var(--kiln-color-bg-surface);
+  box-shadow: 0 0 0 1.5px var(--kiln-color-border-strong);
+}
+.glaze-swatch .kiln-radio__control:checked + .kiln-radio__dot { box-shadow: 0 0 0 2.5px var(--kiln-color-accent-default); }
+.glaze-swatch .kiln-radio__control:checked + .kiln-radio__dot::after {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--kiln-color-bg-surface);
+}
+
+.glaze-summary { display: grid; gap: var(--kiln-space-3); margin: 0; }
+.glaze-summary div { display: flex; justify-content: space-between; gap: var(--kiln-space-4); flex-wrap: wrap; }
+.glaze-summary dt { color: var(--kiln-color-text-muted); font-size: var(--kiln-font-size-sm); }
+.glaze-summary dd { margin: 0; font-weight: var(--kiln-font-weight-medium); text-align: end; }
+.glaze-summary__total { padding-top: var(--kiln-space-3); border-top: 1px dashed var(--kiln-color-border-strong); }
+.glaze-summary__total dd { font-family: var(--kiln-font-heading); font-size: var(--kiln-font-size-xl); }
+
+.glaze-studio-page { max-width: 40rem; }
+
+.glaze-footer {
+  padding: var(--kiln-space-6);
+  border-top: 1px solid var(--kiln-color-border-default);
+  text-align: center;
+}
+.glaze-footer a { color: var(--kiln-color-accent-text); }
+
+@media (max-width: 640px) {
+  .glaze-main { padding: var(--kiln-space-6) var(--kiln-space-4) var(--kiln-space-12); }
+  .glaze-hero { padding: var(--kiln-space-6); }
+}
