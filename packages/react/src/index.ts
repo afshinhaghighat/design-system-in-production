@@ -25,3 +25,5 @@ export type {
   TextInputProps,
   TextareaProps,
 } from './components/inputs';
+export { Radio, RadioGroup } from './components/RadioGroup';
+export type { RadioGroupProps, RadioOption, RadioProps } from './components/RadioGroup';
