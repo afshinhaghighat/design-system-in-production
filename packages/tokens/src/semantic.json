@@ -17,8 +17,8 @@
       "strong":  { "$value": "{color.slip.400}", "$dark": "{color.slip.500}" }
     },
     "accent": {
-      "default": { "$value": "{color.clay.500}", "$dark": "{color.clay.400}" },
-      "hover":   { "$value": "{color.clay.600}", "$dark": "{color.clay.300}" },
+      "default": { "$value": "{color.clay.600}", "$dark": "{color.clay.400}" },
+      "hover":   { "$value": "{color.clay.700}", "$dark": "{color.clay.300}" },
       "subtle":  { "$value": "{color.clay.100}", "$dark": "{color.clay.900}" },
       "text":    { "$value": "{color.clay.700}", "$dark": "{color.clay.200}" },
       "on":      { "$value": "{color.slip.0}",   "$dark": "{color.slip.950}" }
