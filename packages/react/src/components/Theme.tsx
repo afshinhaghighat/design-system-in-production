@@ -1,5 +1,5 @@
 import { semanticTokenNames, type SemanticTokenName } from '@afshinhaghighat/kiln-tokens';
-import { forwardRef, type CSSProperties, type HTMLAttributes } from 'react';
+import { createContext, forwardRef, useContext, type CSSProperties, type HTMLAttributes } from 'react';
 import { cx } from '../internal/cx';
 import { warnOnce } from '../internal/dev';
 
@@ -9,11 +9,17 @@ export type ThemeOverrides = Partial<Record<SemanticTokenName, string>>;
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface ThemeProps extends HTMLAttributes<HTMLDivElement> {
-  /** Colour mode for this subtree. `system` follows the OS setting. */
+  /**
+   * Colour mode for this subtree. `system` follows the OS setting. When omitted, a nested
+   * Theme inherits the nearest ancestor's mode (or `system` at the top).
+   */
   mode?: ThemeMode;
   /** Semantic token overrides applied in every mode. */
   overrides?: ThemeOverrides;
-  /** Extra overrides applied only when `mode` is `dark`. */
+  /**
+   * Extra overrides applied when this subtree is in dark mode. Needs an explicit `dark` mode
+   * here or on an ancestor Theme; for `system`, use `themeToCss` inside a media query.
+   */
   darkOverrides?: ThemeOverrides;
 }
 
@@ -47,22 +53,33 @@ export function themeToCss(selector: string, overrides: ThemeOverrides): string 
   return `${selector} {\n${body}\n}`;
 }
 
+const ThemeModeContext = createContext<ThemeMode>('system');
+
+/** The colour mode of the nearest Theme (`system` when there is none or it follows the OS). */
+export function useThemeMode(): ThemeMode {
+  return useContext(ThemeModeContext);
+}
+
 /** Scope a colour mode and semantic overrides to a subtree. */
 export const Theme = forwardRef<HTMLDivElement, ThemeProps>(function Theme(
-  { mode = 'system', overrides, darkOverrides, className, style, children, ...rest },
+  { mode: ownMode, overrides, darkOverrides, className, style, children, ...rest },
   ref,
 ) {
+  const inherited = useContext(ThemeModeContext);
+  const mode = ownMode ?? inherited;
   const vars = overridesToStyle(overrides);
   const darkVars = mode === 'dark' ? overridesToStyle(darkOverrides) : {};
   return (
-    <div
-      ref={ref}
-      data-kiln-theme={mode === 'system' ? undefined : mode}
-      className={cx('kiln-theme', className)}
-      style={{ ...vars, ...darkVars, ...style } as CSSProperties}
-      {...rest}
-    >
-      {children}
-    </div>
+    <ThemeModeContext.Provider value={mode}>
+      <div
+        ref={ref}
+        data-kiln-theme={ownMode && ownMode !== 'system' ? ownMode : undefined}
+        className={cx('kiln-theme', className)}
+        style={{ ...vars, ...darkVars, ...style } as CSSProperties}
+        {...rest}
+      >
+        {children}
+      </div>
+    </ThemeModeContext.Provider>
   );
 });

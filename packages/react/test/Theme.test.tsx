@@ -33,6 +33,23 @@ describe('Theme', () => {
     expect(screen.getByTestId('scope')).not.toHaveAttribute('data-kiln-theme');
   });
 
+  it('lets a nested Theme inherit dark mode for darkOverrides', () => {
+    render(
+      <Theme mode="dark">
+        <Theme
+          data-testid="inner"
+          overrides={{ 'color-accent-default': '#1d5f5a' }}
+          darkOverrides={{ 'color-accent-default': '#86c4be' }}
+        >
+          x
+        </Theme>
+      </Theme>,
+    );
+    const inner = screen.getByTestId('inner');
+    expect(inner).not.toHaveAttribute('data-kiln-theme');
+    expect(inner.style.getPropertyValue('--kiln-color-accent-default')).toBe('#86c4be');
+  });
+
   it('prints CSS for server-rendered overrides', () => {
     expect(themeToCss('.holiday', { 'color-accent-default': '#2f8a83' })).toBe(
       '.holiday {\n  --kiln-color-accent-default: #2f8a83;\n}',
