@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Kiln
+
+Kiln is a small React design system shipped together with the product that uses it,
+[Glaze & Co](../product/). Every story here imports from `@afshinhaghighat/kiln-react`,
+the same public entry point a consumer gets from npm. If a story needs something that
+isn't exported, that is a signal the API is missing a piece.
+
+- **Tokens** live in `@afshinhaghighat/kiln-tokens`: primitives → semantic roles → component aliases.
+- **Components** read semantic and component tokens only, inside the `kiln.components` cascade layer.
+- **Products** may override semantic roles with `<Theme overrides>`; component tokens are locked.
+
+Use the **Mode** toolbar button to switch light and dark. The **Accessibility** panel runs axe on every story.
+
+Source and docs: [github.com/afshinhaghighat/design-system-in-production](https://github.com/afshinhaghighat/design-system-in-production).
+Built by [Afshin Haghighatnia](https://afshin.dev).
