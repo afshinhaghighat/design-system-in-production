@@ -1,5 +1,12 @@
 # @afshinhaghighat/kiln-react
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [a96bcc6]
+  - @afshinhaghighat/kiln-tokens@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes
