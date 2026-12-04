@@ -13,7 +13,7 @@ const all = () => [
 test('the shipped sources resolve without errors', () => {
   const tokens = resolveTokens(all());
   const accent = tokens.find((t) => t.name === 'color-accent-default');
-  assert.equal(accent.resolved, '#b8643f');
+  assert.equal(accent.resolved, '#9a4f31');
   assert.equal(accent.resolvedDark, '#cb815d');
 });
 
@@ -47,7 +47,7 @@ test('only semantic tokens may define a dark value', () => {
 
 test('CSS output keeps references as var() so product overrides cascade', () => {
   const css = toCss(resolveTokens(all()));
-  assert.match(css, /--kiln-color-accent-default: var\(--kiln-color-clay-500\);/);
+  assert.match(css, /--kiln-color-accent-default: var\(--kiln-color-clay-600\);/);
   assert.match(css, /\[data-kiln-theme="dark"\]/);
   assert.match(css, /prefers-color-scheme: dark/);
 });

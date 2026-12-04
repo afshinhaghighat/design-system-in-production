@@ -19,12 +19,15 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "storybook": "pnpm --filter @afshinhaghighat/kiln-react storybook",
+    "e2e": "playwright test",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^3.1.0",
+    "@playwright/test": "1.63.0",
     "typescript": "5.9.3"
   }
 }
