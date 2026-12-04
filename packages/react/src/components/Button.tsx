@@ -1,9 +1,12 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
+import { warnOnce } from '../internal/dev';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** `primary` for the main action, `secondary` for everything else, `danger` for destructive actions. */
-  variant?: 'primary' | 'secondary' | 'danger';
+  /** Colour role. */
+  tone?: 'accent' | 'neutral' | 'danger';
+  /** Visual weight: `solid` for the main action, `soft` for secondary, `ghost` for low emphasis. */
+  emphasis?: 'solid' | 'soft' | 'ghost';
   size?: 'md' | 'sm';
   /** Shows a spinner, sets aria-busy and blocks clicks while keeping focus. */
   loading?: boolean;
@@ -12,9 +15,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   leading?: ReactNode;
   /** Icon or element placed after the label. */
   trailing?: ReactNode;
+  /**
+   * @deprecated Since 1.1. Use `tone` and `emphasis`; removed in 2.0.
+   * Run `npx kiln-upgrade-v2` to migrate.
+   */
+  variant?: 'primary' | 'secondary' | 'danger';
 }
 
-const looks = {
+const legacy = {
   primary: { tone: 'accent', emphasis: 'solid' },
   secondary: { tone: 'neutral', emphasis: 'soft' },
   danger: { tone: 'danger', emphasis: 'solid' },
@@ -22,7 +30,9 @@ const looks = {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-    variant = 'primary',
+    variant,
+    tone: toneProp,
+    emphasis: emphasisProp,
     size = 'md',
     loading = false,
     fullWidth,
@@ -37,14 +47,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  const look = looks[variant];
+  if (variant) {
+    warnOnce('button-variant', 'Button `variant` is deprecated. Use `tone` and `emphasis` (npx kiln-upgrade-v2).');
+  }
+  const tone = toneProp ?? (variant ? legacy[variant].tone : 'accent');
+  const emphasis = emphasisProp ?? (variant ? legacy[variant].emphasis : 'solid');
   return (
     <button
       ref={ref}
       type={type}
       className={cx('kiln-button', className)}
-      data-tone={look.tone}
-      data-emphasis={look.emphasis}
+      data-tone={tone}
+      data-emphasis={emphasis}
       data-size={size}
       data-full-width={fullWidth || undefined}
       data-loading={loading || undefined}
