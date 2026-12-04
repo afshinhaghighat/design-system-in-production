@@ -1,0 +1,26 @@
+{
+  "name": "kiln-site",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Case study and live showcase for the Kiln design system.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4175",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@afshinhaghighat/kiln-react": "workspace:^",
+    "@afshinhaghighat/kiln-tokens": "workspace:^",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
