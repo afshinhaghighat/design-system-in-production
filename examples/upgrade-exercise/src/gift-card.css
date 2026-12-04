@@ -1,0 +1,6 @@
+.gift-card {
+  border-top: 4px solid var(--kiln-color-brand-default);
+}
+.gift-card:hover {
+  background: var(--kiln-color-brand-subtle);
+}

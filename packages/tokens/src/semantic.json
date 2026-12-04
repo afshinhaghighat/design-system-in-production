@@ -23,14 +23,6 @@
       "text":    { "$value": "{color.clay.700}", "$dark": "{color.clay.200}" },
       "on":      { "$value": "{color.slip.0}",   "$dark": "{color.slip.950}" }
     },
-    "brand": {
-      "$description": "Deprecated in 1.1: use color-accent-*. Removed in 2.0.",
-      "default": { "$value": "{color.accent.default}" },
-      "hover":   { "$value": "{color.accent.hover}" },
-      "subtle":  { "$value": "{color.accent.subtle}" },
-      "text":    { "$value": "{color.accent.text}" },
-      "on":      { "$value": "{color.accent.on}" }
-    },
     "info": {
       "default": { "$value": "{color.glaze.500}", "$dark": "{color.glaze.300}" },
       "subtle":  { "$value": "{color.glaze.100}", "$dark": "{color.glaze.900}" },

@@ -1,4 +1,4 @@
-export { Theme, overridesToStyle, themeToCss } from './components/Theme';
+export { Theme, overridesToStyle, themeToCss, useThemeMode } from './components/Theme';
 export type { ThemeMode, ThemeOverrides, ThemeProps } from './components/Theme';
 
 export { Stack } from './components/Stack';
