@@ -27,3 +27,6 @@ export type {
 } from './components/inputs';
 export { Radio, RadioGroup } from './components/RadioGroup';
 export type { RadioGroupProps, RadioOption, RadioProps } from './components/RadioGroup';
+
+export { Tab, TabList, TabPanel, Tabs } from './components/Tabs';
+export type { TabListProps, TabPanelProps, TabProps, TabsProps } from './components/Tabs';
