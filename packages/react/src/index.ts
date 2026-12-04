@@ -14,3 +14,5 @@ export type { AlertProps } from './components/Alert';
 
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
+export { Field, useField, useFieldControlProps } from './components/Field';
+export type { FieldProps } from './components/Field';
