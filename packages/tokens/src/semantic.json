@@ -1,0 +1,60 @@
+{
+  "$description": "Semantic roles. Products and components read these, never primitives. A `$dark` value replaces `$value` in dark mode.",
+  "color": {
+    "bg": {
+      "canvas":  { "$value": "{color.slip.50}",  "$dark": "{color.slip.950}" },
+      "surface": { "$value": "{color.slip.0}",   "$dark": "{color.slip.900}" },
+      "subtle":  { "$value": "{color.slip.100}", "$dark": "{color.slip.800}" },
+      "inverse": { "$value": "{color.slip.900}", "$dark": "{color.slip.50}" }
+    },
+    "text": {
+      "default": { "$value": "{color.slip.900}", "$dark": "{color.slip.50}" },
+      "muted":   { "$value": "{color.slip.600}", "$dark": "{color.slip.300}" },
+      "inverse": { "$value": "{color.slip.0}",   "$dark": "{color.slip.950}" }
+    },
+    "border": {
+      "default": { "$value": "{color.slip.200}", "$dark": "{color.slip.700}" },
+      "strong":  { "$value": "{color.slip.400}", "$dark": "{color.slip.500}" }
+    },
+    "brand": {
+      "default": { "$value": "{color.clay.500}", "$dark": "{color.clay.400}" },
+      "hover":   { "$value": "{color.clay.600}", "$dark": "{color.clay.300}" },
+      "subtle":  { "$value": "{color.clay.100}", "$dark": "{color.clay.900}" },
+      "text":    { "$value": "{color.clay.700}", "$dark": "{color.clay.200}" },
+      "on":      { "$value": "{color.slip.0}",   "$dark": "{color.slip.950}" }
+    },
+    "info": {
+      "default": { "$value": "{color.glaze.500}", "$dark": "{color.glaze.300}" },
+      "subtle":  { "$value": "{color.glaze.100}", "$dark": "{color.glaze.900}" },
+      "text":    { "$value": "{color.glaze.700}", "$dark": "{color.glaze.100}" }
+    },
+    "success": {
+      "default": { "$value": "{color.moss.500}", "$dark": "{color.moss.500}" },
+      "subtle":  { "$value": "{color.moss.100}", "$dark": "{color.moss.700}" },
+      "text":    { "$value": "{color.moss.700}", "$dark": "{color.moss.100}" }
+    },
+    "warning": {
+      "default": { "$value": "{color.honey.500}", "$dark": "{color.honey.500}" },
+      "subtle":  { "$value": "{color.honey.100}", "$dark": "{color.honey.700}" },
+      "text":    { "$value": "{color.honey.700}", "$dark": "{color.honey.100}" }
+    },
+    "danger": {
+      "default": { "$value": "{color.ember.500}", "$dark": "{color.ember.500}" },
+      "hover":   { "$value": "{color.ember.700}", "$dark": "{color.ember.100}" },
+      "subtle":  { "$value": "{color.ember.100}", "$dark": "{color.ember.700}" },
+      "text":    { "$value": "{color.ember.700}", "$dark": "{color.ember.100}" }
+    },
+    "focus": {
+      "ring": { "$value": "{color.glaze.500}", "$dark": "{color.glaze.300}" }
+    }
+  },
+  "radius": {
+    "control": { "$value": "{radius.md}" },
+    "surface": { "$value": "{radius.lg}" }
+  },
+  "font": {
+    "body":    { "$value": "{font.family.sans}" },
+    "heading": { "$value": "{font.family.display}" },
+    "code":    { "$value": "{font.family.mono}" }
+  }
+}
