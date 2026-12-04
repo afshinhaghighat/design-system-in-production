@@ -1,0 +1,12 @@
+{
+  "name": "kiln-upgrade-exercise",
+  "private": true,
+  "description": "A small consumer written against Kiln 1.x, used to rehearse the 2.0 upgrade.",
+  "type": "module",
+  "dependencies": {
+    "@afshinhaghighat/kiln-react": "^1.1.0",
+    "@afshinhaghighat/kiln-tokens": "^1.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
