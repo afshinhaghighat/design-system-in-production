@@ -70,7 +70,7 @@ function StepperDemo() {
         ]}
       />
       <Stack direction="row" gap={3}>
-        <Button variant="secondary" onClick={() => setCurrent((c) => Math.max(0, c - 1))}>
+        <Button tone="neutral" emphasis="soft" onClick={() => setCurrent((c) => Math.max(0, c - 1))}>
           Back
         </Button>
         <Button onClick={() => setCurrent((c) => Math.min(2, c + 1))}>Next</Button>

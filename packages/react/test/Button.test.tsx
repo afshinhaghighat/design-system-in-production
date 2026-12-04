@@ -4,7 +4,7 @@ import { createRef } from 'react';
 import { Button } from '../src';
 
 describe('Button', () => {
-  it('defaults to a primary button of type="button"', () => {
+  it('defaults to a solid accent button of type="button"', () => {
     render(<Button>Book</Button>);
     const button = screen.getByRole('button', { name: 'Book' });
     expect(button).toHaveAttribute('type', 'button');
@@ -15,7 +15,7 @@ describe('Button', () => {
   it('forwards refs and native attributes', () => {
     const ref = createRef<HTMLButtonElement>();
     render(
-      <Button ref={ref} type="submit" form="booking" variant="danger">
+      <Button ref={ref} type="submit" form="booking" tone="danger" emphasis="ghost">
         Cancel booking
       </Button>,
     );
@@ -36,5 +36,20 @@ describe('Button', () => {
     expect(button).not.toBeDisabled();
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('still accepts the deprecated variant prop and warns once', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <>
+        <Button variant="secondary">Preview</Button>
+        <Button variant="danger">Clear</Button>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Preview' })).toHaveAttribute('data-tone', 'neutral');
+    expect(screen.getByRole('button', { name: 'Preview' })).toHaveAttribute('data-emphasis', 'soft');
+    expect(screen.getByRole('button', { name: 'Clear' })).toHaveAttribute('data-tone', 'danger');
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 });
