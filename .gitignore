@@ -1,0 +1,11 @@
+node_modules
+dist
+storybook-static
+_site
+.consumer-check
+.upgrade-exercise
+test-results
+playwright-report
+*.tgz
+*.tsbuildinfo
+.DS_Store
