@@ -1,6 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
-import { warnOnce } from '../internal/dev';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Colour role. */
@@ -15,24 +14,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   leading?: ReactNode;
   /** Icon or element placed after the label. */
   trailing?: ReactNode;
-  /**
-   * @deprecated Since 1.1. Use `tone` and `emphasis`; removed in 2.0.
-   * Run `npx kiln-upgrade-v2` to migrate.
-   */
-  variant?: 'primary' | 'secondary' | 'danger';
 }
-
-const legacy = {
-  primary: { tone: 'accent', emphasis: 'solid' },
-  secondary: { tone: 'neutral', emphasis: 'soft' },
-  danger: { tone: 'danger', emphasis: 'solid' },
-} as const;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-    variant,
-    tone: toneProp,
-    emphasis: emphasisProp,
+    tone = 'accent',
+    emphasis = 'solid',
     size = 'md',
     loading = false,
     fullWidth,
@@ -47,11 +34,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  if (variant) {
-    warnOnce('button-variant', 'Button `variant` is deprecated. Use `tone` and `emphasis` (npx kiln-upgrade-v2).');
-  }
-  const tone = toneProp ?? (variant ? legacy[variant].tone : 'accent');
-  const emphasis = emphasisProp ?? (variant ? legacy[variant].emphasis : 'solid');
   return (
     <button
       ref={ref}

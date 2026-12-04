@@ -37,19 +37,4 @@ describe('Button', () => {
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
-
-  it('still accepts the deprecated variant prop and warns once', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(
-      <>
-        <Button variant="secondary">Preview</Button>
-        <Button variant="danger">Clear</Button>
-      </>,
-    );
-    expect(screen.getByRole('button', { name: 'Preview' })).toHaveAttribute('data-tone', 'neutral');
-    expect(screen.getByRole('button', { name: 'Preview' })).toHaveAttribute('data-emphasis', 'soft');
-    expect(screen.getByRole('button', { name: 'Clear' })).toHaveAttribute('data-tone', 'danger');
-    expect(warn).toHaveBeenCalledTimes(1);
-    warn.mockRestore();
-  });
 });
