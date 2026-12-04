@@ -11,3 +11,6 @@ export { Badge } from './components/Badge';
 export type { BadgeProps, Tone } from './components/Badge';
 export { Alert } from './components/Alert';
 export type { AlertProps } from './components/Alert';
+
+export { Button } from './components/Button';
+export type { ButtonProps } from './components/Button';
