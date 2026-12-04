@@ -4,23 +4,27 @@ import { Button, Stack } from '@afshinhaghighat/kiln-react';
 const meta = {
   title: 'Forms/Button',
   component: Button,
-  args: { children: 'Book a class', variant: 'primary', size: 'md' },
+  args: { children: 'Book a class', tone: 'accent', emphasis: 'solid', size: 'md' },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const Variants: Story = {
+export const Matrix: Story = {
   render: () => (
     <Stack gap={4}>
-      {(['primary', 'secondary', 'danger'] as const).map((variant) => (
-        <Stack key={variant} direction="row" gap={3} align="center" wrap>
-          <Button variant={variant}>{variant}</Button>
-          <Button variant={variant} size="sm">
+      {(['accent', 'neutral', 'danger'] as const).map((tone) => (
+        <Stack key={tone} direction="row" gap={3} align="center" wrap>
+          {(['solid', 'soft', 'ghost'] as const).map((emphasis) => (
+            <Button key={emphasis} tone={tone} emphasis={emphasis}>
+              {tone} {emphasis}
+            </Button>
+          ))}
+          <Button tone={tone} size="sm">
             small
           </Button>
-          <Button variant={variant} disabled>
+          <Button tone={tone} disabled>
             disabled
           </Button>
         </Stack>

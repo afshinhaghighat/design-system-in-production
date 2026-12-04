@@ -57,7 +57,7 @@ export const Scale: StoryObj = {
         .map((n) => (
           <Stack key={n} direction="row" align="center" gap={3}>
             <Badge>{n}</Badge>
-            <div style={{ width: `var(--kiln-${n})`, height: 12, background: 'var(--kiln-color-brand-default)', borderRadius: 3 }} />
+            <div style={{ width: `var(--kiln-${n})`, height: 12, background: 'var(--kiln-color-accent-default)', borderRadius: 3 }} />
             <Text size="xs" tone="muted">
               {tokens[n]}
             </Text>

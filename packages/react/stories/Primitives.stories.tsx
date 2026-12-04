@@ -44,7 +44,7 @@ export const Cards: StoryObj = {
         <Stack gap={2}>
           <Badge tone="info">interactive</Badge>
           <Text size="sm">Hover or tab into me.</Text>
-          <Button size="sm" variant="secondary">
+          <Button size="sm" emphasis="soft">
             Book
           </Button>
         </Stack>

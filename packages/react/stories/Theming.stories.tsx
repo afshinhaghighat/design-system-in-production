@@ -5,17 +5,17 @@ const meta: Meta = { title: 'Patterns/Product override' };
 export default meta;
 
 const holiday: ThemeOverrides = {
-  'color-brand-default': '#1d5f5a',
-  'color-brand-hover': '#0f3633',
-  'color-brand-subtle': '#d9eeec',
-  'color-brand-text': '#1d5f5a',
+  'color-accent-default': '#1d5f5a',
+  'color-accent-hover': '#0f3633',
+  'color-accent-subtle': '#d9eeec',
+  'color-accent-text': '#1d5f5a',
 };
 
 const holidayDark: ThemeOverrides = {
-  'color-brand-default': '#86c4be',
-  'color-brand-hover': '#d9eeec',
-  'color-brand-subtle': '#0f3633',
-  'color-brand-text': '#d9eeec',
+  'color-accent-default': '#86c4be',
+  'color-accent-hover': '#d9eeec',
+  'color-accent-subtle': '#0f3633',
+  'color-accent-text': '#d9eeec',
 };
 
 function Sample({ title }: { title: string }) {
