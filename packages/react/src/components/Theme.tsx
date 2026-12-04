@@ -38,7 +38,7 @@ export function overridesToStyle(overrides: ThemeOverrides = {}): Record<string,
 
 /**
  * Render a CSS rule for overrides, for server-rendered pages or a product stylesheet.
- * `themeToCss('.holiday', { 'color-brand-default': '#2f8a83' })`
+ * `themeToCss('.holiday', { 'color-accent-default': '#2f8a83' })`
  */
 export function themeToCss(selector: string, overrides: ThemeOverrides): string {
   const body = Object.entries(overridesToStyle(overrides))

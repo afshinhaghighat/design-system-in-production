@@ -4,13 +4,13 @@ import { Theme, themeToCss, type ThemeOverrides } from '../src';
 describe('Theme', () => {
   it('applies semantic overrides as CSS variables', () => {
     render(
-      <Theme mode="dark" overrides={{ 'color-brand-default': '#2f8a83' }} data-testid="scope">
+      <Theme mode="dark" overrides={{ 'color-accent-default': '#2f8a83' }} data-testid="scope">
         x
       </Theme>,
     );
     const scope = screen.getByTestId('scope');
     expect(scope).toHaveAttribute('data-kiln-theme', 'dark');
-    expect(scope.style.getPropertyValue('--kiln-color-brand-default')).toBe('#2f8a83');
+    expect(scope.style.getPropertyValue('--kiln-color-accent-default')).toBe('#2f8a83');
   });
 
   it('drops locked tokens and warns', () => {
@@ -34,8 +34,8 @@ describe('Theme', () => {
   });
 
   it('prints CSS for server-rendered overrides', () => {
-    expect(themeToCss('.holiday', { 'color-brand-default': '#2f8a83' })).toBe(
-      '.holiday {\n  --kiln-color-brand-default: #2f8a83;\n}',
+    expect(themeToCss('.holiday', { 'color-accent-default': '#2f8a83' })).toBe(
+      '.holiday {\n  --kiln-color-accent-default: #2f8a83;\n}',
     );
   });
 });
