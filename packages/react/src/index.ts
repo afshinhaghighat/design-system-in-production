@@ -16,3 +16,12 @@ export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 export { Field, useField, useFieldControlProps } from './components/Field';
 export type { FieldProps } from './components/Field';
+export { Checkbox, Select, Switch, TextInput, Textarea } from './components/inputs';
+export type {
+  CheckboxProps,
+  SelectOption,
+  SelectProps,
+  SwitchProps,
+  TextInputProps,
+  TextareaProps,
+} from './components/inputs';
