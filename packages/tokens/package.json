@@ -1,0 +1,52 @@
+{
+  "name": "@afshinhaghighat/kiln-tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for the Kiln design system: validated JSON sources compiled to CSS variables, JSON and typed JS.",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "kiln"
+  ],
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/design-system-in-production.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://afshinhaghighat.github.io/design-system-in-production/",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "node scripts/build.mjs > /dev/null"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
