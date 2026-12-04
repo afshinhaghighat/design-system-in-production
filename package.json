@@ -24,7 +24,8 @@
     "upgrade:exercise": "node scripts/upgrade-exercise.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm build && changeset publish",
+    "pages": "node scripts/assemble-pages.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
