@@ -1,5 +1,11 @@
 # @afshinhaghighat/kiln-tokens
 
+## 1.1.0
+
+### Minor Changes
+
+- 67e90c2: Add `color-accent-*` roles. `color-brand-*` now alias them and are deprecated.
+
 ## 1.0.0
 
 ### Major Changes
