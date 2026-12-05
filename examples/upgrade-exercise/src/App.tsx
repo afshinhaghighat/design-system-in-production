@@ -8,7 +8,7 @@ import { Button, Card, Field, Heading, Stack, TextInput, Theme } from '@afshinha
 
 export function GiftCard() {
   return (
-    <Theme overrides={{ 'color-brand-default': '#7b3e28' }}>
+    <Theme overrides={{ 'color-brand-default': '#34574c' }}>
       <Card className="gift-card" padding="lg">
         <Stack gap={4}>
           <Heading level={2} style={{ color: cssVar('color-brand-text') }}>
