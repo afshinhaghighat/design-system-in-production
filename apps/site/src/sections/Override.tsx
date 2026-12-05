@@ -129,7 +129,7 @@ const holiday: ThemeOverrides = {
               </Text>
             </Stack>
             <div className="glaze-dots" aria-hidden="true">
-              {['#9cc5b0', '#4a2a1a', '#e8c9a8', '#2c4f8c', '#3f7a4a', '#b9ae98'].map((c, i) => (
+              {['#9cc5b0', '#2b2523', '#a9bfd8', '#2546a8', '#3f7a4a', '#aab2a5'].map((c, i) => (
                 <span key={c} style={{ background: c }} data-selected={i === 0 || undefined} />
               ))}
             </div>
