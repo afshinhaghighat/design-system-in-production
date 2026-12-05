@@ -13,8 +13,8 @@ const all = () => [
 test('the shipped sources resolve without errors', () => {
   const tokens = resolveTokens(all());
   const accent = tokens.find((t) => t.name === 'color-accent-default');
-  assert.equal(accent.resolved, '#9a4f31');
-  assert.equal(accent.resolvedDark, '#cb815d');
+  assert.equal(accent.resolved, '#416c5f');
+  assert.equal(accent.resolvedDark, '#6d9f90');
 });
 
 test('component aliases resolve through to primitives', () => {
