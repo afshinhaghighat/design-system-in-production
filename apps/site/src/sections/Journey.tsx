@@ -10,7 +10,7 @@ const steps = [
     tier: 'Primitive',
     name: 'color-clay-600',
     where: 'packages/tokens/src/primitives.json',
-    code: `"clay": { "600": { "$value": "#9a4f31" } }`,
+    code: `"clay": { "600": { "$value": "#416c5f" } }`,
     note: 'A raw value with no meaning. Nothing outside the tokens package reads it.',
   },
   {
@@ -118,7 +118,7 @@ export function Journey() {
               />
             </Field>
             <Stack direction="row" gap={2} wrap>
-              {['#b8643f', '#1d5f5a', '#5b3fa8', '#d9a400'].map((c) => (
+              {['#528477', '#2546a8', '#5b3fa8', '#d9a400'].map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -137,7 +137,7 @@ export function Journey() {
               <span className="contrast__ratio">{ratio.toFixed(2)}:1</span>
               <span>
                 {ratio >= 4.5 ? 'Passes WCAG AA for button text' : 'Fails WCAG AA (needs 4.5:1)'}
-                {shown.toLowerCase() === '#b8643f' && !dark ? ' · the original 1.0 accent' : ''}
+                {shown.toLowerCase() === '#528477' && !dark ? ' · the original 1.0 accent' : ''}
               </span>
             </div>
           </Stack>

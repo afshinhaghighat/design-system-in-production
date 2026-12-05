@@ -112,7 +112,7 @@ export function App() {
 }
 ```
 
-**Expected output:** a labelled email field and a clay-coloured button. Submitting an empty
+**Expected output:** a labelled email field and a celadon-coloured button. Submitting an empty
 field shows the error under the input; the input gets `aria-invalid="true"` and the error is
 read as part of its description.
 
