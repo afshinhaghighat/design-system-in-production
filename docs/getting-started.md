@@ -26,7 +26,7 @@ import '@afshinhaghighat/kiln-react/styles.css';  // components, in @layer kiln.
 import './app.css';                                // your product CSS (wins over the layer)
 ```
 
-Load the fonts the tokens name (Inter for body, Playfair Display for headings) or override
+Load the fonts the tokens name (Inter for body, Montserrat for headings) or override
 `font-body` / `font-heading` with your own.
 
 ## 3. Wrap the app in a Theme

@@ -33,7 +33,7 @@ body { background: var(--kiln-color-bg-canvas); }
 .skip:focus { top: 0.75rem; }
 
 .eyebrow, .journey__tier, .token__meta, .pkg, .adr-num, .hero__layer span, .hero__stats dt, .measure dt {
-  font-family: 'DM Sans', var(--kiln-font-body);
+  font-family: var(--kiln-font-heading);
 }
 
 /* ---------- Top bar ---------- */
