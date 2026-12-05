@@ -1,4 +1,4 @@
-/* Kiln case-study site. Editorial, paper-and-clay look; reads Kiln tokens for every colour
+/* Kiln case-study site. Editorial, porcelain-and-glaze look; reads Kiln tokens for every colour
    so the dark toggle and the Theme scopes just work. */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -281,9 +281,9 @@ body { background: var(--kiln-color-bg-canvas); }
 .browser { border-radius: var(--kiln-radius-xl); overflow: hidden; border: 1px solid var(--kiln-color-border-strong); box-shadow: var(--kiln-shadow-lg); background: var(--kiln-color-bg-subtle); }
 .browser__bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1rem; background: var(--kiln-color-bg-surface); border-bottom: 1px solid var(--kiln-color-border-default); }
 .browser__bar span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--kiln-color-border-strong); }
-.browser__bar span:nth-child(1) { background: #e0796a; }
-.browser__bar span:nth-child(2) { background: #e3b75a; }
-.browser__bar span:nth-child(3) { background: #79b46c; }
+.browser__bar span:nth-child(1) { background: var(--kiln-color-danger-default); }
+.browser__bar span:nth-child(2) { background: var(--kiln-color-warning-default); }
+.browser__bar span:nth-child(3) { background: var(--kiln-color-success-default); }
 .browser__bar code { margin-left: 0.75rem; padding: 0.2rem 0.75rem; border-radius: var(--kiln-radius-pill); background: var(--kiln-color-bg-subtle); color: var(--kiln-color-text-muted); font-size: 0.75rem !important; }
 .browser__viewport { display: flex; justify-content: center; background: var(--kiln-color-bg-subtle); }
 .browser__viewport iframe { height: min(46rem, 80vh); border: 0; background: var(--kiln-color-bg-canvas); transition: width 300ms var(--kiln-motion-easing-standard); }
@@ -306,10 +306,10 @@ body { background: var(--kiln-color-bg-canvas); }
   background: var(--kiln-color-bg-subtle); color: var(--kiln-color-text-default);
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
 }
-.terminal { border-radius: var(--kiln-radius-lg); overflow: hidden; border: 1px solid var(--kiln-color-border-default); background: #0b0a08; }
-.terminal__bar { display: flex; gap: 0.4rem; padding: 0.65rem 0.9rem; background: #1c1915; }
-.terminal__bar span { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #453f37; }
-.terminal pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--kiln-font-code); font-size: 0.76rem; line-height: 1.65; color: #e4ded5; }
+.terminal { border-radius: var(--kiln-radius-lg); overflow: hidden; border: 1px solid var(--kiln-color-border-default); background: #0b0f0e; }
+.terminal__bar { display: flex; gap: 0.4rem; padding: 0.65rem 0.9rem; background: #161c1b; }
+.terminal__bar span { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #3c4542; }
+.terminal pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--kiln-font-code); font-size: 0.76rem; line-height: 1.65; color: #dde3e0; }
 .diff pre { margin: 0; padding: 0.9rem 1.1rem; overflow-x: auto; border-radius: var(--kiln-radius-lg); background: var(--kiln-color-bg-surface); border: 1px solid var(--kiln-color-border-default); font-family: var(--kiln-font-code); font-size: 0.78rem; line-height: 1.7; }
 .diff .del { color: var(--kiln-color-danger-text); }
 .diff .add { color: var(--kiln-color-success-text); }
