@@ -15,7 +15,7 @@ where it can't, and rehearses a real breaking release.
 **[Storybook](https://afshinhaghighat.github.io/design-system-in-production/storybook/)** ·
 **[Docs](docs/README.md)**
 
-![The Kiln case-study site: a token followed from primitive to page](docs/images/kiln-site-hero-v1.png)
+![The Kiln case-study site: a token followed from primitive to page](docs/images/kiln-site-hero-v2.png)
 
 ## What's inside
 
@@ -56,7 +56,7 @@ components.json ─┘                    └─ index.js + index.d.ts (TokenNam
   written down ([ADR 0004](docs/adr/0004-product-specific-components.md)).
 - **Fixed versioning with Changesets.** Breaking changes go deprecate → codemod → remove ([ADR 0002](docs/adr/0002-versioning-with-changesets.md), [ADR 0005](docs/adr/0005-v2-breaking-changes.md)).
 
-![Glaze & Co booking flow, built only with Kiln components](docs/images/glaze-booking-v1.png)
+![Glaze & Co booking flow, built only with Kiln components](docs/images/glaze-booking-v2.png)
 
 ## Quickstart
 
@@ -164,6 +164,12 @@ Full list: [docs/limitations.md](docs/limitations.md).
 ## Contributing and releases
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/releasing.md](docs/releasing.md).
+
+## Credits
+
+Icons come from [Lucide](https://lucide.dev) (ISC license). The site and Glaze & Co use `lucide-react`;
+`kiln-react` inlines the handful of Lucide icons it needs (Alert, Stepper, Field) so it keeps React as its
+only peer dependency.
 
 ## License
 

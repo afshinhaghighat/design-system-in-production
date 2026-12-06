@@ -69,7 +69,7 @@ export function App() {
           </Text>
           <Text size="sm" tone="muted">
             <a href={links.repo}>Source</a> · <a href={links.docs}>Docs</a> · <a href={links.storybook}>Storybook</a> ·{' '}
-            <a href={links.product}>Glaze &amp; Co</a>
+            <a href={links.product}>Glaze &amp; Co</a> · Icons by <a href="https://lucide.dev">Lucide</a>
           </Text>
         </Stack>
       </footer>
