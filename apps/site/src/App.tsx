@@ -1,5 +1,6 @@
 import { Stack, Text, Theme } from '@afshinhaghighat/kiln-react';
 import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { links } from './links';
 import { CaseStudy } from './sections/CaseStudy';
 import { Components } from './sections/Components';
@@ -46,7 +47,7 @@ export function App() {
             aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}
           >
-            {mode === 'dark' ? '☀' : '☾'}
+            {mode === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
         </div>
       </nav>

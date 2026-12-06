@@ -2,6 +2,7 @@ import { Badge, Button, Heading, Stack, Text } from '@afshinhaghighat/kiln-react
 import { tokens } from '@afshinhaghighat/kiln-tokens';
 import { latestVersion, releases } from '../changelog';
 import { links } from '../links';
+import { ArrowUpRight } from 'lucide-react';
 
 const stats = [
   { value: '2', label: 'versioned packages' },
@@ -33,10 +34,10 @@ export function Hero() {
               Follow a token to the page
             </Button>
             <a className="cta-link" data-emphasis="soft" href={links.product}>
-              Open the product ↗
+              Open the product <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a className="cta-link" href={links.storybook}>
-              Storybook ↗
+              Storybook <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </Stack>
         </Stack>

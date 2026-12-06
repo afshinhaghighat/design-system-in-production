@@ -1,5 +1,6 @@
 import { RadioGroup, Stack, Text } from '@afshinhaghighat/kiln-react';
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { links } from '../links';
 import { SectionHeader } from './SectionHeader';
 
@@ -28,7 +29,9 @@ export function Product() {
             options={Object.entries(views).map(([value, v]) => ({ value, label: v.label }))}
           />
           <Text size="sm">
-            <a href={links.product}>Open full screen ↗</a>
+            <a className="inline-icon-link" href={links.product}>
+              Open full screen <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </Text>
         </Stack>
         <div className="browser">

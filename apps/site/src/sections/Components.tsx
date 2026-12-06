@@ -23,6 +23,7 @@ import {
   type ButtonProps,
 } from '@afshinhaghighat/kiln-react';
 import { useState, type FormEvent } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { links } from '../links';
 import { SectionHeader } from './SectionHeader';
 
@@ -163,11 +164,11 @@ function NavLab() {
         ]}
       />
       <Stack direction="row" gap={3}>
-        <Button tone="neutral" emphasis="soft" size="sm" onClick={() => setStep((s) => Math.max(0, s - 1))}>
-          ← Back
+        <Button tone="neutral" emphasis="soft" size="sm" leading={<ArrowLeft size={16} />} onClick={() => setStep((s) => Math.max(0, s - 1))}>
+          Back
         </Button>
-        <Button size="sm" onClick={() => setStep((s) => Math.min(2, s + 1))}>
-          Next →
+        <Button size="sm" trailing={<ArrowRight size={16} />} onClick={() => setStep((s) => Math.min(2, s + 1))}>
+          Next
         </Button>
       </Stack>
     </Stack>

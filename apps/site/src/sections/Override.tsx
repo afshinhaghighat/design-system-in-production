@@ -1,5 +1,6 @@
 import { Badge, Button, Card, Heading, Stack, Switch, Text, Theme, type ThemeOverrides } from '@afshinhaghighat/kiln-react';
 import { useEffect, useRef, useState } from 'react';
+import { CircleCheck, Lock } from 'lucide-react';
 import { file } from '../links';
 import { SectionHeader } from './SectionHeader';
 
@@ -60,7 +61,7 @@ export function Override() {
           <Stack gap={4}>
             <Stack direction="row" justify="between" align="center" wrap gap={3}>
               <Heading level={3} size="xl">
-                ✓ Allowed: semantic roles
+                <CircleCheck className="override__icon" size={22} aria-hidden="true" /> Allowed: semantic roles
               </Heading>
               <Switch label="Holiday firing" checked={on} onChange={(e) => setOn(e.target.checked)} />
             </Stack>
@@ -86,7 +87,7 @@ const holiday: ThemeOverrides = {
           <Stack gap={4}>
             <Stack direction="row" justify="between" align="center" wrap gap={3}>
               <Heading level={3} size="xl">
-                ✕ Locked: component tokens
+                <Lock className="override__icon" size={22} aria-hidden="true" /> Locked: component tokens
               </Heading>
               <Switch label="Try to override" checked={attempt} onChange={(e) => setAttempt(e.target.checked)} />
             </Stack>
