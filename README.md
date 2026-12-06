@@ -112,7 +112,7 @@ export function App() {
 }
 ```
 
-**Expected output:** a labelled email field and a clay-coloured button. Submitting an empty
+**Expected output:** a labelled email field and a celadon-coloured button. Submitting an empty
 field shows the error under the input; the input gets `aria-invalid="true"` and the error is
 read as part of its description.
 
@@ -124,8 +124,8 @@ More in [Getting started](docs/getting-started.md), [Theming](docs/theming.md) a
 import { Theme, type ThemeOverrides } from '@afshinhaghighat/kiln-react';
 
 const holiday: ThemeOverrides = {
-  'color-accent-default': '#1d5f5a',
-  'color-accent-subtle': '#d9eeec',
+  'color-accent-default': '#2546a8',
+  'color-accent-subtle': '#e0e7fa',
 };
 
 <Theme overrides={holiday}>…</Theme>;              // ✓ semantic role

@@ -38,7 +38,7 @@ CSS can still restyle layout without `!important`.
 ```tsx
 import { Theme, type ThemeOverrides } from '@afshinhaghighat/kiln-react';
 
-const holiday: ThemeOverrides = { 'color-accent-default': '#1d5f5a' };
+const holiday: ThemeOverrides = { 'color-accent-default': '#2546a8' };
 // const broken: ThemeOverrides = { 'focus-ring-width': '0' }; // TS2353
 
 <Theme overrides={holiday}>{children}</Theme>;

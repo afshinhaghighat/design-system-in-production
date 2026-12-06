@@ -4,17 +4,17 @@ import { file } from '../links';
 import { SectionHeader } from './SectionHeader';
 
 const holiday: ThemeOverrides = {
-  'color-accent-default': '#1d5f5a',
-  'color-accent-hover': '#0f3633',
-  'color-accent-subtle': '#d9eeec',
-  'color-accent-text': '#1d5f5a',
+  'color-accent-default': '#2546a8',
+  'color-accent-hover': '#1a3380',
+  'color-accent-subtle': '#e0e7fa',
+  'color-accent-text': '#2546a8',
 };
 
 const holidayDark: ThemeOverrides = {
-  'color-accent-default': '#86c4be',
-  'color-accent-hover': '#d9eeec',
-  'color-accent-subtle': '#0f3633',
-  'color-accent-text': '#d9eeec',
+  'color-accent-default': '#93a9e8',
+  'color-accent-hover': '#e0e7fa',
+  'color-accent-subtle': '#0f1f4f',
+  'color-accent-text': '#e0e7fa',
 };
 
 const sneaky = { ...holiday, 'focus-ring-width': '0px', 'control-height': '1.5rem' } as unknown as ThemeOverrides;
@@ -74,8 +74,8 @@ export function Override() {
               <code>{`import type { ThemeOverrides } from '@afshinhaghighat/kiln-react';
 
 const holiday: ThemeOverrides = {
-  'color-accent-default': '#1d5f5a',
-  'color-accent-subtle': '#d9eeec',
+  'color-accent-default': '#2546a8',
+  'color-accent-subtle': '#e0e7fa',
 };
 
 <Theme overrides={holiday} darkOverrides={holidayDark}>…</Theme>`}</code>
@@ -129,7 +129,7 @@ const holiday: ThemeOverrides = {
               </Text>
             </Stack>
             <div className="glaze-dots" aria-hidden="true">
-              {['#9cc5b0', '#4a2a1a', '#e8c9a8', '#2c4f8c', '#3f7a4a', '#b9ae98'].map((c, i) => (
+              {['#9cc5b0', '#2b2523', '#a9bfd8', '#2546a8', '#3f7a4a', '#aab2a5'].map((c, i) => (
                 <span key={c} style={{ background: c }} data-selected={i === 0 || undefined} />
               ))}
             </div>

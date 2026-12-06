@@ -129,11 +129,11 @@ export interface GlazeColor {
 /** Glaze palette for the product-specific GlazeSwatchPicker (see ADR 0004). */
 export const glazes: GlazeColor[] = [
   { id: 'celadon', name: 'Celadon', hex: '#9cc5b0' },
-  { id: 'tenmoku', name: 'Tenmoku', hex: '#4a2a1a' },
-  { id: 'shino', name: 'Shino', hex: '#e8c9a8' },
-  { id: 'cobalt', name: 'Cobalt', hex: '#2c4f8c' },
+  { id: 'tenmoku', name: 'Tenmoku', hex: '#2b2523' },
+  { id: 'chun', name: 'Chun blue', hex: '#a9bfd8' },
+  { id: 'cobalt', name: 'Cobalt', hex: '#2546a8' },
   { id: 'oribe', name: 'Oribe', hex: '#3f7a4a' },
-  { id: 'ash', name: 'Wood ash', hex: '#b9ae98' },
+  { id: 'ash', name: 'Wood ash', hex: '#aab2a5' },
 ];
 
 export const findClass = (id: string | undefined) => classes.find((c) => c.id === id);

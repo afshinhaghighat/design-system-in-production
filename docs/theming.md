@@ -22,15 +22,15 @@ Products may change **semantic roles** only (ADR 0003):
 import { Theme, type ThemeOverrides } from '@afshinhaghighat/kiln-react';
 
 const holiday: ThemeOverrides = {
-  'color-accent-default': '#1d5f5a',
-  'color-accent-hover': '#0f3633',
-  'color-accent-subtle': '#d9eeec',
-  'color-accent-text': '#1d5f5a',
+  'color-accent-default': '#2546a8',
+  'color-accent-hover': '#1a3380',
+  'color-accent-subtle': '#e0e7fa',
+  'color-accent-text': '#2546a8',
 };
 const holidayDark: ThemeOverrides = {
-  'color-accent-default': '#86c4be',
-  'color-accent-subtle': '#0f3633',
-  'color-accent-text': '#d9eeec',
+  'color-accent-default': '#93a9e8',
+  'color-accent-subtle': '#0f1f4f',
+  'color-accent-text': '#e0e7fa',
 };
 
 <Theme mode={mode} overrides={holiday} darkOverrides={holidayDark}>
@@ -60,9 +60,9 @@ warning is logged once in development.
 ```ts
 import { themeToCss } from '@afshinhaghighat/kiln-react';
 
-themeToCss('.holiday', { 'color-accent-default': '#1d5f5a' });
+themeToCss('.holiday', { 'color-accent-default': '#2546a8' });
 // .holiday {
-//   --kiln-color-accent-default: #1d5f5a;
+//   --kiln-color-accent-default: #2546a8;
 // }
 ```
 

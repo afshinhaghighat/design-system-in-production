@@ -25,7 +25,7 @@ import '@afshinhaghighat/kiln-tokens/tokens.css';
 import { cssVar, tokens, semanticTokenNames, type TokenName } from '@afshinhaghighat/kiln-tokens';
 
 cssVar('color-accent-default'); // 'var(--kiln-color-accent-default)'
-tokens['color-accent-default']; // '#9a4f31' (resolved light value)
+tokens['color-accent-default']; // '#416c5f' (resolved light value)
 ```
 
 ## Exports

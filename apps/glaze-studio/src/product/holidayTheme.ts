@@ -6,17 +6,17 @@ import type { ThemeOverrides } from '@afshinhaghighat/kiln-react';
  */
 export const holidayFiring: { light: ThemeOverrides; dark: ThemeOverrides } = {
   light: {
-    'color-accent-default': '#1d5f5a',
-    'color-accent-hover': '#0f3633',
-    'color-accent-subtle': '#d9eeec',
-    'color-accent-text': '#1d5f5a',
-    'color-bg-canvas': '#f4f8f6',
+    'color-accent-default': '#2546a8',
+    'color-accent-hover': '#1a3380',
+    'color-accent-subtle': '#e0e7fa',
+    'color-accent-text': '#2546a8',
+    'color-bg-canvas': '#f3f6fd',
   },
   dark: {
-    'color-accent-default': '#86c4be',
-    'color-accent-hover': '#d9eeec',
-    'color-accent-subtle': '#0f3633',
-    'color-accent-text': '#d9eeec',
-    'color-bg-canvas': '#0e1514',
+    'color-accent-default': '#93a9e8',
+    'color-accent-hover': '#e0e7fa',
+    'color-accent-subtle': '#0f1f4f',
+    'color-accent-text': '#e0e7fa',
+    'color-bg-canvas': '#0b1020',
   },
 };
