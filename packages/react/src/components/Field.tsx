@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../internal/cx';
+import { CircleAlertIcon } from '../internal/icons';
 
 interface FieldContextValue {
   controlId: string;
@@ -88,7 +89,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
       {error ? (
         <p id={errorId} className="kiln-field__error">
-          <span aria-hidden="true">⚠ </span>
+          <CircleAlertIcon className="kiln-field__error-icon" size={16} />
           {error}
         </p>
       ) : null}

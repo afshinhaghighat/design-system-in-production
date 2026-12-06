@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
+import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '../internal/icons';
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   tone?: 'info' | 'success' | 'warning' | 'danger';
@@ -8,7 +9,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   action?: ReactNode;
 }
 
-const icons = { info: 'i', success: '✓', warning: '!', danger: '×' } as const;
+const icons = { info: InfoIcon, success: CircleCheckIcon, warning: TriangleAlertIcon, danger: CircleXIcon } as const;
 
 /**
  * Inline status message. `danger` and `warning` use role="alert" so they are announced;
@@ -18,6 +19,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   { tone = 'info', title, action, className, children, ...rest },
   ref,
 ) {
+  const Icon = icons[tone];
   return (
     <div
       ref={ref}
@@ -27,7 +29,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {...rest}
     >
       <span className="kiln-alert__icon" aria-hidden="true">
-        {icons[tone]}
+        <Icon size={20} />
       </span>
       <div className="kiln-alert__body">
         {title ? <p className="kiln-alert__title">{title}</p> : null}

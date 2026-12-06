@@ -1,5 +1,6 @@
 import { forwardRef, useState, type AnchorHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
+import { CheckIcon } from '../internal/icons';
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   tone?: 'accent' | 'neutral';
@@ -115,7 +116,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(function Stepp
         return (
           <li key={i} data-state={state} aria-current={state === 'current' ? 'step' : undefined}>
             <span className="kiln-stepper__marker" aria-hidden="true">
-              {state === 'complete' ? '✓' : i + 1}
+              {state === 'complete' ? <CheckIcon size={16} strokeWidth={2.5} /> : i + 1}
             </span>
             <span className="kiln-stepper__text">
               <span className="kiln-stepper__label">
