@@ -1,5 +1,6 @@
 import { Badge, Button, Heading, NavBar, Stack, Switch, Text, Theme, type ThemeMode } from '@afshinhaghighat/kiln-react';
 import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { BookingFlow } from './booking/BookingFlow';
 import { Catalog } from './catalog/Catalog';
 import { ClassArt } from './catalog/ClassArt';
@@ -66,8 +67,9 @@ export function App() {
               emphasis="soft"
               onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}
               aria-pressed={mode === 'dark'}
+              leading={mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             >
-              {mode === 'dark' ? '☀ Light' : '☾ Dark'}
+              {mode === 'dark' ? 'Light' : 'Dark'}
             </Button>
           </Stack>
         }

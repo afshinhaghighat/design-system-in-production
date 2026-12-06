@@ -10,6 +10,7 @@ import {
   Textarea,
 } from '@afshinhaghighat/kiln-react';
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowLeft, Phone } from 'lucide-react';
 import { validateDetails, type BookingDraft, type BookingErrors } from './validation';
 
 export interface BookingFormProps {
@@ -109,7 +110,7 @@ export function BookingForm({
             <TextInput
               type="tel"
               autoComplete="tel"
-              prefix="☎"
+              prefix={<Phone size={16} />}
               value={draft.phone}
               onChange={(e) => set('phone')(e.target.value)}
             />
@@ -156,8 +157,8 @@ export function BookingForm({
 
         <Stack direction="row" gap={3} justify="between" className="glaze-form__actions">
           {onBack ? (
-            <Button tone="neutral" emphasis="ghost" onClick={onBack}>
-              ← Back
+            <Button tone="neutral" emphasis="ghost" leading={<ArrowLeft size={16} />} onClick={onBack}>
+              Back
             </Button>
           ) : (
             <span />

@@ -12,6 +12,7 @@ import {
   Text,
 } from '@afshinhaghighat/kiln-react';
 import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { classes, findClass, formatDate, formatDuration, formatPrice, glazes } from '../data/classes';
 import { GlazeSwatchPicker } from '../product/GlazeSwatchPicker';
 import { BookingForm } from './BookingForm';
@@ -207,8 +208,8 @@ export function BookingFlow({ initialClassId, onDone }: { initialClassId?: strin
             This is a demo: no payment is taken and nothing is sent.
           </Text>
           <Stack direction="row" justify="between" gap={3}>
-            <Button tone="neutral" emphasis="ghost" onClick={() => setStep(1)}>
-              ← Edit details
+            <Button tone="neutral" emphasis="ghost" leading={<ArrowLeft size={16} />} onClick={() => setStep(1)}>
+              Edit details
             </Button>
             <Button
               loading={submitting}
