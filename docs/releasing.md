@@ -15,17 +15,23 @@ Kiln uses [Changesets](https://github.com/changesets/changesets). Both packages 
 
 ## Cutting a release
 
-With an `NPM_TOKEN` secret configured, the `Release` workflow opens a **chore: version packages**
-PR whenever changesets land on `main`. Merging it publishes both packages to npm with provenance.
+Every merge to `main` runs the `Release` workflow. While changesets are pending, it keeps a
+**chore: version packages** PR up to date. Merging that PR tags `v<version>` and publishes a
+GitHub Release whose notes combine both packages' changelog entries. CI fails a PR that changes a
+package without a changeset; the `skip-changeset` label is the escape hatch.
+
+npm publishing is off until you add an `NPM_TOKEN` secret and set the repository variable
+`NPM_PUBLISH` to `true`. After that, the same step also publishes both packages with provenance.
+The workflow opens pull requests, so Settings → Actions → General must allow GitHub Actions to
+create pull requests.
 
 To release by hand:
 
 ```bash
 pnpm version-packages   # applies changesets: bumps versions, writes CHANGELOG.md files
-git commit -am "chore: version packages"
+git commit -am "chore: version packages" && git push
 npm login               # once, as a member of the @afshinhaghighat scope
-pnpm release            # builds and runs `changeset publish`
-git push --follow-tags
+NPM_PUBLISH=true pnpm release   # npm, the v<version> tag and the GitHub Release
 ```
 
 ## Breaking changes
