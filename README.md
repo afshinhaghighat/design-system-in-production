@@ -163,6 +163,8 @@ Full list: [docs/limitations.md](docs/limitations.md).
 
 ## Contributing and releases
 
+Every merged change to the packages is logged in their changelogs ([kiln-react](packages/react/CHANGELOG.md), [kiln-tokens](packages/tokens/CHANGELOG.md)), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/design-system-in-production/releases). Each pull request that changes a package adds a changeset (`pnpm changeset`).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/releasing.md](docs/releasing.md).
 
 ## License
