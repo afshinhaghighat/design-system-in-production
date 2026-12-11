@@ -1,5 +1,11 @@
 # @afshinhaghighat/kiln-tokens
 
+## 2.1.0
+
+### Minor Changes
+
+- 33e0fbf: Refreshed colour palette and typography: brand primitives move to a celadon accent with cobalt info/focus colours and cool neutrals, and `font-family-display` is now Montserrat. Token names are unchanged.
+
 ## 2.0.0
 
 ### Major Changes
